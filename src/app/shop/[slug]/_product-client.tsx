@@ -206,7 +206,8 @@ export default function ProductClient({
                           src={heroUrl}
                           alt={product.name}
                           fill
-                          className={`object-cover ${isComingSoon ? "opacity-80" : ""}`}
+                          sizes="(min-width: 1024px) 50vw, 100vw"
+                          className={`object-contain ${isComingSoon ? "opacity-80" : ""}`}
                           priority
                         />
                       </motion.div>
@@ -271,7 +272,7 @@ export default function ProductClient({
                             : "border-surface-line/30 hover:border-brand-500/50"
                         }`}
                       >
-                        <Image src={img} alt="" fill className="object-cover" />
+                        <Image src={img} alt="" fill sizes="80px" className="object-contain bg-surface-card" />
                       </motion.button>
                     ))}
                   </AnimatePresence>
