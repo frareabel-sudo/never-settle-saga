@@ -81,6 +81,25 @@ const CAMPAIGNS: Campaign[] = [
     bubbleTop: "Free",
     bubbleBottom: "Gift",
     startsAt: "2026-12-01",
+    endsAt: "2026-12-12",
+  },
+  {
+    // Same offer after the Christmas delivery cut-off (12 Dec): no promise of
+    // arrival before the 25th.
+    key: "christmas-2026-late",
+    eyebrow: "Christmas · until 15 December",
+    headline: "Christmas\nGifts",
+    blurb: "Personalised gifts, made by hand in London. Our Christmas delivery cut-off has passed, so new orders arrive after Christmas.",
+    offerLabel: "With every order",
+    offerBig: "Free surprise gift",
+    offerSmall: "",
+    offerNote: "A little handmade treat, tucked into your parcel.",
+    orderNote: "Christmas campaign: add a free surprise gift to this parcel.",
+    cta: "Shop Christmas gifts",
+    accent: "#1F6B4A",
+    bubbleTop: "Free",
+    bubbleBottom: "Gift",
+    startsAt: "2026-12-13",
     endsAt: "2026-12-15",
   },
   {

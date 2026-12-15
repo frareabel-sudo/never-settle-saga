@@ -68,6 +68,19 @@ const SEASONS: Season[] = [
     // No banner here: the Christmas artwork is already the home hero
     // (src/lib/festive.ts), and showing it twice would say everything twice.
     startsAt: "2026-11-19",
+    endsAt: "2026-12-12",
+  },
+  {
+    // After the Christmas delivery cut-off (12 Dec).
+    key: "christmas-2026-late",
+    category: "Christmas",
+    aliases: ["xmas", "natal", "christmas gifts"],
+    eyebrow: "Christmas",
+    title: "Christmas",
+    blurb:
+      "Festive door signs and decorations, handmade in London and personalised with any name. Our Christmas delivery cut-off has passed, so new orders arrive after Christmas.",
+    cta: "Shop Christmas",
+    startsAt: "2026-12-13",
     endsAt: "2026-12-24",
   },
 ];

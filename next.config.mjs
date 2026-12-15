@@ -1,6 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
+    // Vercel's image optimiser is metered: once the plan's quota runs out every
+    // /_next/image request returns 402 and product photos break site-wide
+    // (Dec 2026). Serve the originals straight from Azure Blob / Unsplash
+    // instead — they are already web-sized JPEG/WebP.
+    unoptimized: true,
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
       { protocol: "https", hostname: "nssstorage2026.blob.core.windows.net" },

@@ -32,12 +32,20 @@ export type Festive = {
   };
 };
 
+const CHRISTMAS_HERO_2026: Festive["heroBanner"] = {
+  src: "/images/banners/christmas-door-signs.jpg",
+  alt: "Bring Christmas magic home: festive decorative door signs by DreamCraft Studio, with Santa, reindeer and Ho Ho Ho designs. Shop now.",
+  width: 1752,
+  height: 897,
+  href: "/shop/christmas-door-hanger",
+};
+
 const FESTIVE: Festive[] = [
   {
     key: "christmas-2026",
     startsAt: "2026-11-19",
-    // Twelfth Night: the decorations come down.
-    endsAt: "2027-01-06",
+    // Christmas delivery cut-off: the "order by" line goes with it.
+    endsAt: "2026-12-12",
     marquee: [
       "MERRY CHRISTMAS FROM LONDON",
       "PERSONALISED CHRISTMAS GIFTS",
@@ -45,13 +53,20 @@ const FESTIVE: Festive[] = [
       "HANDMADE IN LONDON",
       "FREE UK SHIPPING OVER £50",
     ],
-    heroBanner: {
-      src: "/images/banners/christmas-door-signs.jpg",
-      alt: "Bring Christmas magic home: festive decorative door signs by DreamCraft Studio, with Santa, reindeer and Ho Ho Ho designs. Shop now.",
-      width: 1752,
-      height: 897,
-      href: "/shop/christmas-door-hanger",
-    },
+    heroBanner: CHRISTMAS_HERO_2026,
+  },
+  {
+    key: "christmas-2026-late",
+    startsAt: "2026-12-13",
+    // Twelfth Night: the decorations come down.
+    endsAt: "2027-01-06",
+    marquee: [
+      "MERRY CHRISTMAS FROM LONDON",
+      "PERSONALISED GIFTS",
+      "HANDMADE IN LONDON",
+      "FREE UK SHIPPING OVER £50",
+    ],
+    heroBanner: CHRISTMAS_HERO_2026,
   },
 ];
 
