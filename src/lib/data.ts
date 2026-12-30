@@ -64,6 +64,7 @@ export interface Product {
   options?: ProductOption[];
   variants?: ProductVariant[];
   promotions?: ProductPromotion[];      // v3.34 — quantity-break offers from Stripe
+  stock?: number;                       // products without variants; undefined = not tracked
   photos?: ProductPhoto[];              // v3.32 — sourced from Cosmos via enrichFromCosmos
   publishToWebsite?: boolean;           // v3.32 — product-level site visibility
 }
@@ -313,6 +314,7 @@ async function enrichFromCosmos(products: Product[]): Promise<Product[]> {
         ...p,
         publishToWebsite: cp.publishToWebsite,
         variants: mergedVariants,
+        stock: typeof cp.stockQuantity === "number" ? cp.stockQuantity : undefined,
         photos: normalizePhotos(cp.photos as never),
         categories: cosmosCategories ?? p.categories,
         category: cosmosCategories?.[0] ?? p.category,

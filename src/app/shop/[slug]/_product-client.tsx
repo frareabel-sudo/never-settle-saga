@@ -102,7 +102,13 @@ export default function ProductClient({
   }
 
   const displayPrice = selectedVariant?.price ?? product.price;
-  const canAddToCart = !hasVariants || Boolean(selectedVariant);
+  // Same rule as the checkout: no count = not tracked, a real 0 blocks. Without
+  // this the customer only found out after filling in the cart.
+  const allSoldOut = hasVariants
+    ? product.variants!.every((v) => !v.active || v.stock === 0)
+    : product.stock === 0;
+  const soldOut = allSoldOut || (hasVariants && selectedVariant?.stock === 0);
+  const canAddToCart = !soldOut && (!hasVariants || Boolean(selectedVariant));
   // What the checkout will actually charge for this quantity — a quantity
   // break (e.g. 10+ at £13.99) lowers the unit price, so the button must show
   // the same total the cart and Stripe will.
@@ -229,7 +235,7 @@ export default function ProductClient({
                       <Badge variant="amber">Coming Soon</Badge>
                     ) : (
                       <>
-                        <Badge variant="default">Available</Badge>
+                        <Badge variant="default">{allSoldOut ? "Sold out" : "Available"}</Badge>
                         {product.badge && <Badge variant="amber">{product.badge}</Badge>}
                       </>
                     )}
@@ -631,7 +637,7 @@ export default function ProductClient({
                             {formatPrice(lineTotal)}
                           </span>
                         ) : (
-                          "Select options"
+                          soldOut ? "Sold out" : "Select options"
                         )}
                       </Button>
                     </div>

@@ -17,6 +17,10 @@ interface ProductCardProps {
 export function ProductCard({ product, index = 0 }: ProductCardProps) {
   const { addItem } = useCart();
   const isComingSoon = product.status === "coming-soon";
+  const hasVariants = Boolean(product.variants && product.variants.length > 0);
+  const soldOut = hasVariants
+    ? product.variants!.every((v) => !v.active || v.stock === 0)
+    : product.stock === 0;
 
   return (
     <motion.div
@@ -51,6 +55,8 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
               a place on top of the photo. */}
           {isComingSoon ? (
             <Badge variant="amber">Coming Soon</Badge>
+          ) : soldOut ? (
+            <Badge variant="amber">Sold out</Badge>
           ) : (
             product.badge && <Badge variant="amber">{product.badge}</Badge>
           )}
@@ -75,7 +81,7 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
                 <Bell className="w-4 h-4" />
                 Notify Me
               </Button>
-            ) : product.variants && product.variants.length > 0 ? (
+            ) : hasVariants ? (
               <Link href={`/shop/${product.slug}`} className="flex-1">
                 <Button size="sm" className="w-full gap-2">
                   <ShoppingBag className="w-4 h-4" />
@@ -86,13 +92,14 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
               <Button
                 size="sm"
                 className="flex-1 gap-2"
+                disabled={soldOut}
                 onClick={(e) => {
                   e.preventDefault();
                   addItem(product);
                 }}
               >
                 <ShoppingBag className="w-4 h-4" />
-                Add to Cart
+                {soldOut ? "Sold out" : "Add to Cart"}
               </Button>
             )}
             <Link href={`/shop/${product.slug}`}>
