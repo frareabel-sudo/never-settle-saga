@@ -3,6 +3,8 @@
  * A product's address comes from its name, so every rename needs a line here.
  */
 const renamedProducts = {
+  "elegant-3d-printed-lipstick-organizer-stand":
+    "lipstick-holder-keychain-with-bow-or-pearls",
   "card-holder-stand-for-yoto-player-3d-printed-card-storage-dock-kids-bedroom-and-playroom-organiser-rzkrrs":
     "card-holder-stand-for-yoto-player-two-tone-or-single-colour-3d-printed-card-storage-dock",
   "card-holder-stand-for-yoto-player-3d-printed-card-storage-dock-kids-bedroom-and-playroom-organiser":
