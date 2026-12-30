@@ -21,6 +21,7 @@ export interface SendArgs {
   to: string;
   subject: string;
   html: string;
+  replyTo?: string;
 }
 
 // Send helper. Never throws — callers must be safe to ignore the result.
@@ -40,6 +41,7 @@ export async function sendEmail(rid: string, args: SendArgs): Promise<boolean> {
       to: args.to,
       subject: args.subject,
       html: args.html,
+      ...(args.replyTo ? { replyTo: args.replyTo } : {}),
     });
     if (error) {
       console.error(`[${rid}] resend send failed:`, error);

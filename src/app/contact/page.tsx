@@ -11,6 +11,8 @@ import { buildSocials } from "@/components/social-icons";
 
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [sendFailed, setSendFailed] = useState(false);
   const [contact, setContact] = useState<ContactSettings>(DEFAULT_CONTACT_SETTINGS);
 
   useEffect(() => {
@@ -21,6 +23,26 @@ export default function ContactPage() {
   }, []);
 
   const socials = buildSocials(contact.social);
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(e.currentTarget));
+    setSending(true);
+    setSendFailed(false);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      if (res.ok) setSubmitted(true);
+      else setSendFailed(true);
+    } catch {
+      setSendFailed(true);
+    } finally {
+      setSending(false);
+    }
+  }
 
   return (
     <>
@@ -141,10 +163,7 @@ export default function ContactPage() {
                       Send a <span className="text-gradient">Message</span>
                     </h2>
                     <form
-                      onSubmit={(e) => {
-                        e.preventDefault();
-                        setSubmitted(true);
-                      }}
+                      onSubmit={handleSubmit}
                       className="space-y-5"
                     >
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -152,13 +171,13 @@ export default function ContactPage() {
                           <label className="block text-sm text-ink-muted mb-1.5">
                             Name
                           </label>
-                          <Input placeholder="Your name" required />
+                          <Input name="name" aria-label="Name" maxLength={100} placeholder="Your name" required />
                         </div>
                         <div>
                           <label className="block text-sm text-ink-muted mb-1.5">
                             Email
                           </label>
-                          <Input type="email" placeholder="your@email.com" required />
+                          <Input name="email" aria-label="Email" type="email" maxLength={254} placeholder="your@email.com" required />
                         </div>
                       </div>
 
@@ -166,7 +185,7 @@ export default function ContactPage() {
                         <label className="block text-sm text-ink-muted mb-1.5">
                           Subject
                         </label>
-                        <select className="w-full h-10 px-3 rounded border border-surface-line bg-surface-card text-sm text-foreground focus:border-brand-500/50 focus:outline-none">
+                        <select name="subject" aria-label="Subject" className="w-full h-10 px-3 rounded border border-surface-line bg-surface-card text-sm text-foreground focus:border-brand-500/50 focus:outline-none">
                           <option>General Enquiry</option>
                           <option>Custom Order</option>
                           <option>Shipping Question</option>
@@ -181,14 +200,27 @@ export default function ContactPage() {
                           Message
                         </label>
                         <Textarea
+                          name="message"
+                          aria-label="Message"
+                          maxLength={5000}
                           placeholder="Tell us what you need..."
                           rows={6}
                           required
                         />
                       </div>
 
-                      <Button type="submit" size="lg" className="w-full sm:w-auto gap-2">
-                        <Send className="w-4 h-4" /> Send Message
+                      {sendFailed && (
+                        <p role="alert" className="text-sm text-red-600">
+                          Your message couldn&apos;t be sent. Please email us at{" "}
+                          <a href={`mailto:${contact.email}`} className="underline">
+                            {contact.email}
+                          </a>
+                          .
+                        </p>
+                      )}
+
+                      <Button type="submit" size="lg" disabled={sending} className="w-full sm:w-auto gap-2">
+                        <Send className="w-4 h-4" /> {sending ? "Sending…" : "Send Message"}
                       </Button>
                     </form>
                   </>
