@@ -22,7 +22,7 @@ export async function POST(req: Request) {
   }
 
   const tag = body.tag || "products";
-  revalidateTag(tag);
+  revalidateTag(tag, { expire: 0 });
 
   return NextResponse.json({ success: true, tag });
 }

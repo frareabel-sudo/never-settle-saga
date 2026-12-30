@@ -21,10 +21,11 @@ function snippet(text: string, max = 155): string {
 export async function generateMetadata({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
+  const { slug } = await params;
   const products = await getProducts();
-  const product = products.find((p) => p.slug === params.slug);
+  const product = products.find((p) => p.slug === slug);
   if (!product) return {};
   const description = snippet(
     product.description ||
@@ -58,8 +59,9 @@ export async function generateMetadata({
 export default async function ProductDetailPage({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
+  const { slug } = await params;
   const products = await getProducts();
   // Number comes from store settings so it can change without a deploy; a
   // failure here must not take the product page down with it.
@@ -69,7 +71,7 @@ export default async function ProductDetailPage({
   } catch {
     whatsAppNumber = "";
   }
-  const product = products.find((p) => p.slug === params.slug);
+  const product = products.find((p) => p.slug === slug);
   if (!product) notFound();
 
   const related = products

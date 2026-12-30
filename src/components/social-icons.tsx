@@ -1,3 +1,4 @@
+import type * as React from "react";
 import type { ContactSettings } from "@/lib/store-settings";
 
 type IconProps = { className?: string };
@@ -51,7 +52,7 @@ export function WhatsAppIcon({ className }: IconProps) {
 }
 
 export interface SocialEntry {
-  Icon: (p: IconProps) => JSX.Element;
+  Icon: (p: IconProps) => React.JSX.Element;
   label: string;
   href: string;
 }

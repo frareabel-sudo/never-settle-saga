@@ -865,7 +865,7 @@ export async function POST(request: NextRequest) {
         // Throwing here propagates to the outer catch and returns 500 →
         // Stripe will retry with exponential backoff up to 3 days.
         await persistOrderFromSession(session.id, rid);
-        revalidateTag("products");
+        revalidateTag("products", { expire: 0 });
         break;
       }
 
@@ -890,7 +890,7 @@ export async function POST(request: NextRequest) {
         if (sessionId) {
           console.log(`[${rid}] payment_intent.succeeded — re-running persist for session ${sessionId}`);
           await persistOrderFromSession(sessionId, rid);
-          revalidateTag("products");
+          revalidateTag("products", { expire: 0 });
         } else {
           console.log(`[${rid}] payment_intent.succeeded with no checkout session linkage — skipping`);
         }
@@ -915,7 +915,7 @@ export async function POST(request: NextRequest) {
           currency: charge.currency,
         });
         await handleRefund(rid, charge);
-        revalidateTag("products");
+        revalidateTag("products", { expire: 0 });
         break;
       }
 
@@ -934,7 +934,7 @@ export async function POST(request: NextRequest) {
       case "product.updated":
       case "price.created":
       case "price.updated": {
-        revalidateTag("products");
+        revalidateTag("products", { expire: 0 });
         break;
       }
 
