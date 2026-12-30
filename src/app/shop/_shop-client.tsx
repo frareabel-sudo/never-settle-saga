@@ -110,7 +110,7 @@ export default function ShopClient({
             </h1>
             <p className="text-ink-muted text-lg max-w-2xl">
               Every piece handcrafted in our London workshop. Browse our full range of
-              lithophane lamps, engraved gifts, and 3D printed creations.
+              3D printed creations, keychains, organisers and personalised stationery.
             </p>
           </FadeIn>
         </div>

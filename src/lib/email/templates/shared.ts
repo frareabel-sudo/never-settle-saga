@@ -2,7 +2,7 @@ export const BRAND = {
   name: "DreamCraft Studio",
   site: "https://dreamcraftstudio.co.uk",
   contact: "helpdesk@dreamcraftstudio.co.uk",
-  instagram: "https://instagram.com/neversettlesaga",
+  instagram: "https://www.instagram.com/dream_craft_studio__3d_print/",
   gold: "#D4A020",
   goldLight: "#E8B843",
   bg: "#0A0A0A",
