@@ -6,7 +6,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useMemo, useRef } from "react";
 import {
   ArrowRight,
-  Star,
+  Truck,
   Sparkles,
   Flame,
   Zap,
@@ -18,7 +18,6 @@ import {
   Heart,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { ProductCard } from "@/components/product-card";
 import { FadeIn, StaggerContainer, StaggerItem } from "@/components/motion-wrapper";
 import { Marquee } from "@/components/marquee";
@@ -29,6 +28,7 @@ import { isCorporate } from "@/lib/personalisation";
 import { activeSeason, daysLeft, isSeasonCategory } from "@/lib/seasonal";
 import { activeFestive } from "@/lib/festive";
 import type { LucideIcon } from "lucide-react";
+import { NewsletterForm } from "@/components/newsletter-form";
 import { TestimonialsCarousel } from "@/components/testimonials-carousel";
 
 /**
@@ -46,7 +46,7 @@ const CATEGORY_ICONS: Record<string, LucideIcon> = {
   "eco-bag": Award,
   "home decor": Flame,
   kits: PartyPopper,
-  articulados: Users,
+  "articulated toys": Users,
 };
 
 const CARD_GRADIENTS = [
@@ -497,15 +497,15 @@ export default function HomeClient({
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-4">
               {[
                 {
-                  icon: Star,
-                  value: "4.9/5",
-                  label: "Average Rating",
-                  accent: true,
+                  icon: Truck,
+                  value: "Free",
+                  label: "UK Shipping Over £50",
+                  accent: false,
                 },
                 {
-                  icon: Users,
-                  value: "500+",
-                  label: "Happy Customers",
+                  icon: Sparkles,
+                  value: "Made",
+                  label: "To Order",
                   accent: false,
                 },
                 {
@@ -579,6 +579,7 @@ export default function HomeClient({
       )}
 
       {/* ===== TESTIMONIALS ===== */}
+      {reviews.length > 0 && (
       <section className="py-24 bg-surface">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn className="text-center mb-16">
@@ -593,11 +594,12 @@ export default function HomeClient({
           <TestimonialsCarousel reviews={reviews} />
           {reviews.length > 1 && (
             <p className="text-center text-xs text-ink-soft mt-6">
-              Showing {reviews.length} verified review{reviews.length === 1 ? "" : "s"}
+              Showing {reviews.length} customer reviews
             </p>
           )}
         </div>
       </section>
+      )}
 
       {/* ===== NEWSLETTER ===== */}
       <section className="py-24 bg-surface-alt/30 border-t border-surface-line/5">
@@ -607,25 +609,12 @@ export default function HomeClient({
               Stay in the Loop
             </p>
             <h2 className="font-display text-4xl sm:text-5xl font-bold mb-4">
-              Join the <span className="text-gradient">Saga</span>
+              Join the <span className="text-gradient">Studio</span>
             </h2>
             <p className="text-ink-soft mb-8 text-lg">
               New drops, behind-the-scenes content, and exclusive offers.
             </p>
-            <form
-              className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto"
-              onSubmit={(e) => e.preventDefault()}
-            >
-              <Input
-                type="email"
-                placeholder="your@email.com"
-                className="flex-1"
-                required
-              />
-              <Button type="submit" className="whitespace-nowrap">
-                Subscribe
-              </Button>
-            </form>
+            <NewsletterForm />
             <p className="text-xs text-ink-soft mt-3">
               No spam. Unsubscribe anytime.
             </p>

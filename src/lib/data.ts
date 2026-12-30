@@ -445,56 +445,8 @@ export async function getProductById(id: string): Promise<Product | null> {
   return all.find((p) => p.id === id) ?? null;
 }
 
-// Hardcoded fallback used when Cosmos is empty or unreachable. Real reviews
-// are operator-curated in CC → Website → Reviews and live in the `reviews`
-// container. See getReviews() below.
-const FALLBACK_TESTIMONIALS: Testimonial[] = [
-  {
-    id: "1",
-    name: "Sarah M.",
-    location: "Manchester",
-    text: "The 3D printed piece I ordered was exactly what I needed — perfect fit, great finish, and delivered fast. Abel clearly knows his craft inside and out.",
-    rating: 5,
-    product: "Custom 3D Printed Object",
-  },
-  {
-    id: "2",
-    name: "James K.",
-    location: "Edinburgh",
-    text: "The resin miniatures for my D&D campaign are incredible. The detail is insane — you can see individual scales on the dragon. Painting them was a joy.",
-    rating: 5,
-    product: "Custom Gaming Miniature",
-  },
-  {
-    id: "3",
-    name: "Priya D.",
-    location: "London",
-    text: "I've ordered from several personalised gift shops and Never Settle Saga is in a completely different league. The engraved agenda was beautiful and my team loved their branded sets.",
-    rating: 5,
-    product: "Personalised Laser Engraved Agenda",
-  },
-  {
-    id: "4",
-    name: "Tom R.",
-    location: "Bristol",
-    text: "We booked the kit party for my daughter's birthday and every kid had the best time. Everything was included, the instructions were clear, and the results were amazing.",
-    rating: 5,
-    product: "DIY Craft Kit",
-  },
-  {
-    id: "5",
-    name: "Emily W.",
-    location: "Cardiff",
-    text: "The resin figurine is a work of art. The detail at that scale is mind-blowing. Already planning my next order — this time painted!",
-    rating: 5,
-    product: "Resin Figurine",
-  },
-];
-
-// Legacy export kept for any direct imports during migration. New code should
-// call getReviews().
-export const testimonials: Testimonial[] = FALLBACK_TESTIMONIALS;
-
+// Reviews are operator-curated in CC → Website → Reviews. No fallback: when none
+// can be loaded the home page hides the section rather than show made-up ones.
 interface CosmosReview {
   id: string;
   name: string;
@@ -513,7 +465,6 @@ async function fetchReviewsFromCosmos(): Promise<Testimonial[]> {
         "SELECT * FROM c WHERE c.partitionKey = 'review' AND c.published = true ORDER BY c.date DESC",
       )
       .fetchAll();
-    if (resources.length === 0) return [...FALLBACK_TESTIMONIALS];
     return resources.map((r) => ({
       id: r.id,
       name: r.name,
@@ -523,8 +474,8 @@ async function fetchReviewsFromCosmos(): Promise<Testimonial[]> {
       product: r.product ?? "",
     }));
   } catch (err) {
-    console.error("[data:fetchReviewsFromCosmos] failed — using fallback:", err);
-    return [...FALLBACK_TESTIMONIALS];
+    console.error("[data:fetchReviewsFromCosmos] failed:", err);
+    return [];
   }
 }
 

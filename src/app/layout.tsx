@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { getBlogPosts } from "@/lib/blog";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { Analytics } from "@/components/analytics";
@@ -70,11 +71,12 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const showBlog = (await getBlogPosts()).length > 0;
   return (
     <html lang="en">
       <body
@@ -83,7 +85,7 @@ export default function RootLayout({
         <Analytics />
         <VisitTracker />
         <StructuredData />
-        <Header />
+        <Header showBlog={showBlog} />
         <main className="min-h-screen">{children}</main>
         <Footer />
         <PromoBubble />

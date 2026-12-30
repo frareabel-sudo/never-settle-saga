@@ -14,7 +14,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages: MetadataRoute.Sitemap = [
     { url: `${SITE}/`, changeFrequency: "daily", priority: 1 },
     { url: `${SITE}/shop`, changeFrequency: "daily", priority: 0.9 },
-    { url: `${SITE}/blog`, changeFrequency: "weekly", priority: 0.6 },
     { url: `${SITE}/about`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE}/contact`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE}/faq`, changeFrequency: "monthly", priority: 0.4 },
@@ -53,5 +52,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     console.error("[sitemap] blog posts unavailable:", err);
   }
 
-  return [...pages, ...products, ...posts];
+  const journal: MetadataRoute.Sitemap =
+    posts.length > 0
+      ? [{ url: `${SITE}/blog`, lastModified: now, changeFrequency: "weekly", priority: 0.6 }]
+      : [];
+
+  return [...pages, ...products, ...journal, ...posts];
 }

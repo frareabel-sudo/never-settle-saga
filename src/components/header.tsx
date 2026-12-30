@@ -8,7 +8,7 @@ import { ShoppingBag, Menu, X } from "lucide-react";
 import { useCart } from "@/hooks/use-cart";
 import { FairyLights, SantaHat } from "@/components/festive";
 
-const navLinks = [
+const allNavLinks = [
   { href: "/", label: "Home" },
   { href: "/shop", label: "Shop" },
   { href: "/about", label: "About" },
@@ -16,7 +16,9 @@ const navLinks = [
   { href: "/contact", label: "Contact" },
 ];
 
-export function Header() {
+export function Header({ showBlog }: { showBlog: boolean }) {
+  // An empty Journal in the menu reads as an abandoned shop.
+  const navLinks = allNavLinks.filter((l) => showBlog || l.href !== "/blog");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { count } = useCart();

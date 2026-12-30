@@ -58,8 +58,7 @@ const FESTIVE: Festive[] = [
   {
     key: "christmas-2026-late",
     startsAt: "2026-12-13",
-    // Twelfth Night: the decorations come down.
-    endsAt: "2027-01-06",
+    endsAt: "2026-12-25",
     marquee: [
       "MERRY CHRISTMAS FROM LONDON",
       "PERSONALISED GIFTS",
@@ -67,6 +66,20 @@ const FESTIVE: Festive[] = [
       "FREE UK SHIPPING OVER £50",
     ],
     heroBanner: CHRISTMAS_HERO_2026,
+  },
+  {
+    // Christmas has passed: snow and lights stay, but the Christmas banner and
+    // greeting give way to the normal range photo.
+    key: "new-year-2027",
+    startsAt: "2026-12-26",
+    // Twelfth Night: the decorations come down.
+    endsAt: "2027-01-06",
+    marquee: [
+      "HAPPY NEW YEAR FROM LONDON",
+      "PERSONALISED GIFTS",
+      "HANDMADE IN LONDON",
+      "FREE UK SHIPPING OVER £50",
+    ],
   },
 ];
 

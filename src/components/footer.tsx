@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Mail, MapPin } from "lucide-react";
 import { getStoreSettings } from "@/lib/store-settings";
 import { getCategories } from "@/lib/data";
+import { getBlogPosts } from "@/lib/blog";
 import { buildCategoryTree } from "@/lib/category-tree";
 import { buildSocials } from "@/components/social-icons";
 
@@ -41,9 +42,11 @@ export async function Footer() {
   } catch {
     shopLinks = [];
   }
+  const showBlog = (await getBlogPosts()).length > 0;
   const links = {
     ...(shopLinks.length > 0 ? { Shop: shopLinks } : {}),
     ...footerLinks,
+    Company: footerLinks.Company.filter((l) => showBlog || l.href !== "/blog"),
   };
   return (
     <footer className="bg-surface-dark border-t border-surface-line/10">

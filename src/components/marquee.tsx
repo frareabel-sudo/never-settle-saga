@@ -8,7 +8,7 @@ const items = [
   "PERSONALISED GIFTS",
   "3D PRINTED",
   "LASER ENGRAVED",
-  "NEVER SETTLE",
+  "MADE TO ORDER",
   "FREE UK SHIPPING OVER £50",
 ];
 

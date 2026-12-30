@@ -1,8 +1,14 @@
+import type { Metadata } from "next";
 import { FadeIn } from "@/components/motion-wrapper";
 import { getBlogPosts } from "@/lib/blog";
 import { BlogClient } from "./_blog-client";
 
 export const revalidate = 60;
+
+export const metadata: Metadata = {
+  title: "The Journal",
+  description: "Stories from our London workshop, gift guides, and the craft behind what we make.",
+};
 
 export default async function BlogPage() {
   const posts = await getBlogPosts();
